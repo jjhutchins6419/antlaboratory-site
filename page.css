@@ -276,4 +276,4 @@ blockquote.copy{border-top:1px solid var(--line);border-bottom:1px solid var(--l
 /* one column: the words sit close under their heading, not two gaps below it */
 @media (max-width:900px){.top>.over>h1+*{margin-top:0}}
 /* a phone on its side: what it is and both stores, before any scrolling */
-@media (max-height:480px) and (min-width:701px){.first{padding-top:0}.first .say{padding:4px 0 20px}.first .say h1{font-size:46px;line-height:1.02}.first h1+p{margin-top:8px}.first .say .lede{font-size:17px;line-height:1.4}.first .stores{margin-top:12px}.first .price{margin-top:6px;font-size:16px;line-height:1.4}}
+@media (max-height:480px) and (min-width:701px){.first{padding-top:0}.first .in{align-items:start}.first .say{padding:4px 0 20px}.first .say h1{font-size:46px;line-height:1.02}.first h1+p{margin-top:8px}.first .say .lede{font-size:17px;line-height:1.4}.first .stores{margin-top:12px}.first .price{margin-top:6px;font-size:16px;line-height:1.4}}
