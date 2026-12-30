@@ -1,0 +1,68 @@
+[
+ {
+  "id": "violet-prism",
+  "no": "AL-597",
+  "name": "Violet Prism",
+  "line": "Cut like a violet stone, to catch the light.",
+  "alt": "A violet queen ant, cut like crystal, with long toothed jaws and small points of crystal on her back.",
+  "pic": "img/violet-prism-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-597.antqueen"
+ },
+ {
+  "id": "willow-blue",
+  "no": "AL-657",
+  "name": "Willow Blue",
+  "line": "White china, painted with blue flowers.",
+  "alt": "A white china queen ant with blue flowers and thin gold bands round her body.",
+  "pic": "img/willow-blue-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-657.antqueen"
+ },
+ {
+  "id": "winter-glass",
+  "no": "AL-761",
+  "name": "Winter Glass",
+  "line": "Pale blue ice, from her jaws to her toes.",
+  "alt": "A pale blue queen ant like clear ice, with bits of ice on her back and glassy legs.",
+  "pic": "img/winter-glass-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-761.antqueen"
+ },
+ {
+  "id": "jade-antler",
+  "no": "AL-938",
+  "name": "Jade Antler",
+  "line": "A green shine, and antlers on her head.",
+  "alt": "A dark green queen ant with two branching antlers on her head, and brown legs with dark bands.",
+  "pic": "img/jade-antler-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-938.antqueen"
+ },
+ {
+  "id": "golden-mane",
+  "no": "AL-1157",
+  "name": "Golden Mane",
+  "line": "Deep blue, with a thick gold mane.",
+  "alt": "A blue queen ant with orange legs, a gold patch on her abdomen and a thick gold mane over her back.",
+  "pic": "img/golden-mane-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-1157.antqueen"
+ },
+ {
+  "id": "ruby-vine",
+  "no": "AL-1311",
+  "name": "Ruby Vine",
+  "line": "Dark red, with a flowering vine along her back.",
+  "alt": "A dark red queen ant with pale red stripes, and a green vine with pink flowers along her back.",
+  "pic": "img/ruby-vine-600.webp",
+  "w": 600,
+  "h": 450,
+  "file": "files/Ant-Laboratory-AL-1311.antqueen"
+ }
+]

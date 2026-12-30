@@ -1,4 +1,6 @@
+/* 2.2.5: the ants' filter and the one quiet arrival are at the end. */
 /* Fills in the links and names from site-config.js. The pages read fine without it. */
+document.documentElement.classList.add('js');
 (function () {
   var S = window.ANTLAB_SITE || {};
   var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
@@ -6,7 +8,6 @@
   // in its place until then
   all('[data-store]', function (a) { if (S.appStore) { a.href = S.appStore; a.rel = 'noopener'; a.hidden = false; } else a.hidden = true; });
   all('[data-store-soon]', function (e) { e.hidden = !!S.appStore; });
-  all('[data-price]', function (e) { if (S.price) e.textContent = S.price; });
   // the release note says what is on the App Store, so it shows only while there is a link to it
   all('[data-release-note]', function (e) { e.hidden = !S.appStore; });
   // the forum: links appear only when there is one
@@ -54,4 +55,44 @@
     });
     viewer.addEventListener('close', function () { document.body.classList.remove('viewing-shot'); if (returnTo) returnTo.focus({ preventScroll: true }); });
   }
+})();
+
+// the Player guide page (guide.html): its search shows only the sections that hold every word typed
+(() => {
+  const box = document.getElementById('guideSearch'); if (!box) return;
+  const say = document.getElementById('guideFound'), chs = [...document.querySelectorAll('.gd-ch')], toc = document.getElementById('contents');
+  const secs = chs.flatMap(ch => [...ch.querySelectorAll('section')].map(s => ({ ch, s, t: (ch.querySelector('.hb-t').textContent + ' ' + s.textContent).toLowerCase() })));
+  box.addEventListener('input', () => {
+    const words = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    let n = 0;
+    for (const x of secs) { x.s.hidden = words.length > 0 && !words.every(w => x.t.includes(w)); if (!x.s.hidden && words.length) n++; }
+    for (const ch of chs) ch.hidden = words.length > 0 && ![...ch.querySelectorAll('section')].some(s => !s.hidden);
+    toc.hidden = words.length > 0;
+    box.closest('main').classList.toggle('searching', words.length > 0);
+    say.textContent = !words.length ? '' : n ? `${n} section${n === 1 ? '' : 's'} found.` : 'Nothing found. Try a shorter word.';
+  });
+})();
+
+// each block of words arrives once
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const L = document.querySelectorAll('.rise');
+  if (calm.matches || !('IntersectionObserver' in window)) L.forEach(e => e.classList.add('here'));
+  else { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('here'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); L.forEach(e => o.observe(e)); }
+  // the small-screen menu closes on Escape and when the page behind it is touched
+  const m = document.querySelector('.more');
+  if (m) { m.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } }); document.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; }); }
+})();
+
+// The ants: show some of them, or find one by name
+(() => {
+  const bar = document.querySelector('.pick'); if (!bar) return;
+  const all = [...document.querySelectorAll('.ant')], box = bar.querySelector('input'), out = bar.querySelector('output'), bs = [...bar.querySelectorAll('button')];
+  let is = '';
+  const run = () => {
+    const q = box.value.trim().toLowerCase(); let n = 0;
+    for (const a of all) { a.hidden = !((!is || a.dataset.is.split(' ').includes(is)) && a.dataset.words.includes(q)); if (!a.hidden) n++; }
+    bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === is))); out.textContent = n ? n + (n === 1 ? ' ant' : ' ants') : 'No ant by that name';
+  };
+  bs.forEach(b => b.addEventListener('click', () => { is = b.dataset.show; run(); })); box.addEventListener('input', run); bar.hidden = false; run();
 })();
